@@ -1,0 +1,290 @@
+{
+  "note": "ALL NUMBERS SIMULATED - synthetic data, no hardware measured",
+  "bearing_freqs_hz_at_1480rpm": {
+    "fr": 24.7,
+    "bpfo": 88.1,
+    "bpfi": 133.9,
+    "bsf": 57.3,
+    "ftf": 9.8
+  },
+  "dataset": {
+    "train_windows": 1500,
+    "test_windows": 750,
+    "features": [
+      "vib_rms_g",
+      "vib_peak_g",
+      "vib_crest",
+      "vib_kurtosis",
+      "vib_rms_z_g",
+      "vib_axial_ratio",
+      "vib_velocity_mm_s",
+      "ord_1x_g",
+      "ord_2x_g",
+      "ord_3x_g",
+      "ord_2x_1x_ratio",
+      "ord_axial_2x_g",
+      "ord_axial_1x_g",
+      "env_rms_g",
+      "env_kurtosis",
+      "env_bpfo_g",
+      "env_bpfo_2h_g",
+      "env_bpfi_g",
+      "env_bpfi_2h_g",
+      "env_bpfo_snr",
+      "env_bpfi_snr",
+      "vib_hf_band_g",
+      "cur_rms_a",
+      "cur_thd",
+      "cur_sb_fr",
+      "cur_sb_2fr",
+      "cur_sb_bpfo",
+      "cur_sb_bpfi",
+      "tmp_c",
+      "tmp_excess_c"
+    ],
+    "classes": [
+      "healthy",
+      "inner_race",
+      "outer_race",
+      "imbalance",
+      "misalignment"
+    ],
+    "fs_hz": 5120,
+    "window_samples": 4096
+  },
+  "classifier": {
+    "accuracy": 0.9947,
+    "confusion_matrix": [
+      [
+        148,
+        0,
+        0,
+        2,
+        0
+      ],
+      [
+        0,
+        150,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        150,
+        0,
+        0
+      ],
+      [
+        2,
+        0,
+        0,
+        148,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        150
+      ]
+    ],
+    "per_class": {
+      "healthy": {
+        "precision": 0.9867,
+        "recall": 0.9867,
+        "f1": 0.9867,
+        "support": 150
+      },
+      "inner_race": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 150
+      },
+      "outer_race": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 150
+      },
+      "imbalance": {
+        "precision": 0.9867,
+        "recall": 0.9867,
+        "f1": 0.9867,
+        "support": 150
+      },
+      "misalignment": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 150
+      }
+    }
+  },
+  "knn_baseline_accuracy": 0.9813,
+  "sensor_fusion_ablation_accuracy": {
+    "vibration": {
+      "test_accuracy": 0.9933,
+      "low_severity_accuracy": 0.9267
+    },
+    "vib+current": {
+      "test_accuracy": 0.9947,
+      "low_severity_accuracy": 0.9533
+    },
+    "all (fusion)": {
+      "test_accuracy": 0.9933,
+      "low_severity_accuracy": 0.9533
+    }
+  },
+  "low_severity_accuracy_0.05_0.30": 0.9467,
+  "severity_sweep": [
+    {
+      "severity": 0.0,
+      "correct_class_rate": 0.0,
+      "any_fault_detection_rate": 0.0125
+    },
+    {
+      "severity": 0.05,
+      "correct_class_rate": 0.2125,
+      "any_fault_detection_rate": 0.325
+    },
+    {
+      "severity": 0.075,
+      "correct_class_rate": 0.75,
+      "any_fault_detection_rate": 0.7875
+    },
+    {
+      "severity": 0.1,
+      "correct_class_rate": 0.9625,
+      "any_fault_detection_rate": 0.9625
+    },
+    {
+      "severity": 0.15,
+      "correct_class_rate": 1.0,
+      "any_fault_detection_rate": 1.0
+    },
+    {
+      "severity": 0.2,
+      "correct_class_rate": 1.0,
+      "any_fault_detection_rate": 1.0
+    },
+    {
+      "severity": 0.3,
+      "correct_class_rate": 1.0,
+      "any_fault_detection_rate": 1.0
+    },
+    {
+      "severity": 0.5,
+      "correct_class_rate": 1.0,
+      "any_fault_detection_rate": 1.0
+    },
+    {
+      "severity": 0.75,
+      "correct_class_rate": 1.0,
+      "any_fault_detection_rate": 1.0
+    },
+    {
+      "severity": 1.0,
+      "correct_class_rate": 1.0,
+      "any_fault_detection_rate": 1.0
+    }
+  ],
+  "feature_importance_top10": [
+    {
+      "feature": "cur_sb_2fr",
+      "importance": 0.0836
+    },
+    {
+      "feature": "env_bpfi_snr",
+      "importance": 0.0805
+    },
+    {
+      "feature": "vib_kurtosis",
+      "importance": 0.0738
+    },
+    {
+      "feature": "env_bpfo_g",
+      "importance": 0.0702
+    },
+    {
+      "feature": "ord_axial_2x_g",
+      "importance": 0.069
+    },
+    {
+      "feature": "ord_1x_g",
+      "importance": 0.0634
+    },
+    {
+      "feature": "vib_velocity_mm_s",
+      "importance": 0.0585
+    },
+    {
+      "feature": "vib_crest",
+      "importance": 0.0565
+    },
+    {
+      "feature": "cur_sb_bpfo",
+      "importance": 0.0494
+    },
+    {
+      "feature": "env_bpfi_g",
+      "importance": 0.0457
+    }
+  ],
+  "rul": {
+    "n_lives": 60,
+    "mae_days": 4.05,
+    "bias_days": 2.04,
+    "mape_pct": 5.7,
+    "predicted_at": "60% of true life"
+  },
+  "showcase": {
+    "true_failure_day": 72,
+    "first_watch_day": 25,
+    "first_alarm_day": 43,
+    "rul_fit_at_day_50": {
+      "failure_day": 60.66,
+      "rul_days": 10.66,
+      "growth_per_day": 0.04,
+      "ci80": [
+        51.8,
+        69.6
+      ],
+      "fit_sigma_log": 0.29
+    }
+  },
+  "edge_budget": {
+    "trees": 40,
+    "max_depth": 8,
+    "total_nodes": 1348,
+    "model_bytes_float32_thresholds": 16176,
+    "model_bytes_int8_quantised": 9436,
+    "accuracy_float": 0.9947,
+    "accuracy_int8_quantised": 0.9947,
+    "python_predict_ms_per_window": 0.124,
+    "fft_4096_butterflies": 49152,
+    "est_mcu_feature_plus_inference_ms": "~10-20 (estimate, see docs)",
+    "sample_buffer_bytes": 24576,
+    "fft_working_buffer_bytes": 32768
+  },
+  "example_mqtt_payload": {
+    "device": "motor-01",
+    "ts": "2026-12-29T09:00:00Z",
+    "schema": 1,
+    "state": "CRITICAL",
+    "fault": "outer_race",
+    "fault_prob": 1.0,
+    "health_index": 0.97,
+    "velocity_mm_s": 2.0,
+    "iso_zone": "B",
+    "env_bpfo_g": 0.1364,
+    "env_bpfi_g": 0.0,
+    "current_rms_a": 2.4,
+    "temp_c": 62.6,
+    "rul_days": 0.0
+  },
+  "runtime_s": 21.8
+}

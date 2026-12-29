@@ -1,11 +1,11 @@
-# Predictive Maintenance — Vibration Feature Extraction (Concept + Edge-AI Roadmap)
+# Predictive Maintenance — Vibration Feature Extraction (Simulation + Edge-AI Code)
 
 [![CI](https://github.com/rouf-rimon/predictive-maintenance-edge-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/rouf-rimon/predictive-maintenance-edge-ai/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/rouf-rimon/predictive-maintenance-edge-ai)](https://github.com/rouf-rimon/predictive-maintenance-edge-ai/releases) [![Licence: MIT](https://img.shields.io/badge/Licence-MIT-blue.svg)](LICENSE)
 
-A condition-monitoring concept for a 4-pole motor with an SKF 6205 bearing, starting with the feature-extraction layer: time-domain RMS, kurtosis and crest factor, plus bearing fault-frequency calculation (BPFO/BPFI) from shaft speed and bearing geometry.
+A condition-monitoring package for a 4-pole motor with an SKF 6205 bearing, starting with the feature-extraction layer: time-domain RMS, kurtosis and crest factor, plus bearing fault-frequency calculation (BPFO/BPFI) from shaft speed and bearing geometry.
 
-> **Status: early concept phase — read this before the numbers.**
-> What is actually in this repo: `simulation/features.py` (the feature functions above, with a small synthetic demo signal), `docs/DEMO.md`, and CI that runs it. There is **no trained classifier, no RUL model, no edge firmware and no recorded bearing data** in this repo yet. Earlier wording that implied those and a 99.8 % accuracy existed has been corrected. The plots below are illustrative simulated assets, not outputs reproduced by code in this repo.
+> **Status: full simulation + hardware-ready edge-AI code — read this before the numbers.**
+> What is in this repo now: the `pdm_edge/` package (features, classifier and health/RUL), `run_all.py`, synthetic signals/metrics/model export in `data/`, a dashboard (`dashboard/`), firmware example/spec, results and test-plan docs in `docs/`, learning notes, and **16 unit tests** (`tests/test_pdm.py`, run by CI). The data is synthetic and the code is not yet validated on recorded bearing data or edge hardware, so figures are simulation results, not field accuracy.
 
 ![Simulated demo](docs/assets/demo.gif)
 
